@@ -1,0 +1,6 @@
+kubectl -n {{ .Release.Namespace }} get pods,svc,pvc -l app.kubernetes.io/instance={{ .Release.Name }}
+
+kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "textlab.fullname" . }}-api 8081:{{ .Values.api.service.port }}
+
+Swagger: http://localhost:8081/docs
+Health: http://localhost:8081/health

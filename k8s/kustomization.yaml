@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- redis.yaml
+- api.yaml
+images:
+- name: textlab-app
+  newName: docker.io/pavelbbrv/pavelbobrov-lab2
+  newTag: '2.0'

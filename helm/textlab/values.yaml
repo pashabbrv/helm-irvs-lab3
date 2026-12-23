@@ -1,0 +1,35 @@
+api:
+  replicaCount: 1
+  image:
+    repository: docker.io/pavelbbrv/pavelbobrov-lab2
+    tag: "2.0"
+    pullPolicy: IfNotPresent
+  service:
+    port: 8000
+  readinessPeriodSeconds: 15
+  resources:
+    requests:
+      cpu: 1m
+      memory: 12Mi
+    limits:
+      cpu: 30m
+      memory: 64Mi
+
+redis:
+  image:
+    repository: redis
+    tag: "7-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    port: 6379
+  maxmemory: 2mb
+  resources:
+    requests:
+      cpu: 1m
+      memory: 6Mi
+    limits:
+      cpu: 10m
+      memory: 24Mi
+  persistence:
+    storageClassName: local-path
+    size: 1Gi
